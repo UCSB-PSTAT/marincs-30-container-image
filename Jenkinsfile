@@ -41,11 +41,11 @@ pipeline {
                         container('podman') {
                             sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME which rstudio'
                             sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME R -q -e "getRversion() >= \\"4.5.2\\"" | tee /dev/stderr | grep -q "TRUE"'
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(tidyverse); print(packageVersion(\"tidyverse\"))"'
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "print(packageVersion(\"quarto\"))"'
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(rmarkdown); print(packageVersion(\"rmarkdown\"))"'
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(sf); print(packageVersion(\"sf\"))"'
-                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(terra); print(packageVersion(\"terra\"))'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(tidyverse)"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(quarto)"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(rmarkdown)"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(sf)"'
+                            sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME Rscript -e "library(terra)"'
                             sh 'podman run -it --rm --pull=never localhost/$IMAGE_NAME jupyter labextension list | grep "@jupyter-ai" | grep "@jupyter-ai.*enabled.*OK"'
                             sh 'podman run -d --name=$IMAGE_NAME --rm --pull=never -p 8888:8888 localhost/$IMAGE_NAME start-notebook.sh --NotebookApp.token="jenkinstest"'
                             retry (6) {
